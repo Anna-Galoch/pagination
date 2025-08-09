@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # здесь мы подключаем наши приложения
+    # ПРОВЕРИЛА НАЛИЧИЕ app
     'app'
 ]
 
