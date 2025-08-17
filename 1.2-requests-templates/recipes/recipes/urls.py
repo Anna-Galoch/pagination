@@ -13,9 +13,17 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-
+from django.contrib import admin
 from django.urls import path
+from calculator import views
+
+from django.conf import settings
+from django.http import HttpResponse
+from calculator.views import hello
 
 urlpatterns = [
-    # здесь зарегистрируйте вашу view-функцию
+    path('admin/', admin.site.urls),
+    path('hello/', hello),
+    path('<str:recipe_name>/', views.recipe_view, name='recipe'),
 ]
+# path('admin/', admin.site.urls),

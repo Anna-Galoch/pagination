@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django.conf import settings
+from django.http import HttpResponse
 
 DATA = {
     'omlet': {
@@ -10,21 +12,44 @@ DATA = {
         'макароны, г': 0.3,
         'сыр, г': 0.05,
     },
-    'buter': {
+    'sandwich': {
         'хлеб, ломтик': 1,
         'колбаса, ломтик': 1,
         'сыр, ломтик': 1,
         'помидор, ломтик': 1,
     },
-    # можете добавить свои рецепты ;)
+    'avocado_toast': {
+    'хлеб, ломтик': 1,
+    'авокадо, шт': 0.5,
+    'яйцо, шт': 1,
+    },
+    'carbonara': {
+    'макароны, г': 0.3,
+    'сыр, г': 0.05,
+    'яйцо, шт': 1,
+    'сливки, г': 0.5,
+    },
 }
 
-# Напишите ваш обработчик. Используйте DATA как источник данных
-# Результат - render(request, 'calculator/index.html', context)
-# В качестве контекста должен быть передан словарь с рецептом:
-# context = {
-#   'recipe': {
-#     'ингредиент1': количество1,
-#     'ингредиент2': количество2,
-#   }
-# }
+
+def hello(request):
+    return HttpResponse('hello from Djungo')
+
+def recipe_view(request, recipe_name):
+    recipe = DATA[recipe_name].copy()
+    servings = request.GET.get('servings')
+    
+    if servings and servings.isdigit():
+        servings = int(servings)
+        for ingredient in recipe:
+            recipe[ingredient] *= servings
+    
+    
+    context = {
+        'recipe': recipe,
+        'recipe_name': recipe_name.capitalize(),
+        'servings': servings or 1
+    }
+    
+    return render(request, 'calculator/index.html', context)
+
